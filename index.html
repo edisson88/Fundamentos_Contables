@@ -211,6 +211,63 @@
         background-color: #d32f2f;
         box-shadow: 0 0 10px #d32f2f;
       }
+      @media (max-width: 768px) {
+        
+        /* Contenedor Principal */
+        #gameContainer {
+            width: 95%; /* Ocupa casi todo el ancho de la pantalla */
+            padding: 10px;
+        }
+
+        /* Menu Principal */
+        #menuButtons {
+            flex-direction: column; /* Apila los botones verticalmente */
+            gap: 10px !important;
+            width: 100%;
+        }
+
+        /* Modal de Instrucciones */
+        .modal-content {
+            width: 95%;
+            padding: 15px;
+        }
+        
+        /* --- NIVEL 1: CONCÉNTRESE (MEMORY GRID) --- */
+        #memoryGrid {
+            width: 100%;
+            /* Cambiar la grilla de 4 columnas a 3 columnas para pantallas pequeñas */
+            grid-template-columns: repeat(3, 1fr) !important;
+            grid-gap: 5px;
+        }
+        .card {
+            height: 70px; /* Reducir altura de las cartas */
+            font-size: 0.7em; /* Reducir tamaño de fuente */
+            padding: 2px;
+            white-space: normal; /* Permitir que el texto salte de línea */
+        }
+        
+        /* --- NIVEL 2: CONSTRUCTOR DE EEFF --- */
+        /* Convertir el Flexbox de horizontal a vertical */
+        .estado-container:first-child {
+             margin-bottom: 20px; /* Añadir espacio entre los estados apilados */
+        }
+        div[style*="display: flex; gap: 20px;"] {
+            flex-direction: column; /* Apilar Estado de Resultados y Balance General */
+            gap: 15px !important;
+            width: 100% !important; /* Ocupar todo el ancho disponible */
+            margin: 10px auto !important;
+        }
+        .estado-container {
+            width: 100% !important; /* Ambos estados ocupan el 100% del ancho */
+        }
+        
+        /* Nivel 3: Quiz */
+        #quizContainer {
+             width: 100% !important;
+             padding: 15px;
+        }
+    }
+</style>
     </style>
   </head>
   <body>
@@ -1007,3 +1064,4 @@
     </script>
   </body>
 </html>
+
